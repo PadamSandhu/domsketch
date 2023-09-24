@@ -1,0 +1,29 @@
+{
+  "name": "domsketch",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Turns 2D wireframe boxes or annotated SVG files into React and Tailwind CSS components, with IoU and reading-order checks.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && tsx tests/run.ts"
+  },
+  "dependencies": {
+    "clsx": "2.0.0",
+    "next": "13.5.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "sql.js": "1.8.0",
+    "zod": "3.22.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.6.3",
+    "@types/react": "18.2.22",
+    "@types/react-dom": "18.2.7",
+    "tsx": "3.12.10",
+    "typescript": "5.2.2",
+    "uvu": "0.5.6"
+  }
+}
