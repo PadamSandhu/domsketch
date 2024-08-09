@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsc --noEmit && tsx tests/run.ts"
+    "test": "tsc --noEmit && tsx tests/run.ts",
+    "benchmark": "tsx scripts/run-benchmark.ts"
   },
   "dependencies": {
     "clsx": "2.0.0",
