@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  domsketch:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DOMSKETCH_DB_PATH: /app/data/domsketch.sqlite
+    volumes:
+      - domsketch_data:/app/data
+
+volumes:
+  domsketch_data:
