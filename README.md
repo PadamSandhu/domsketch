@@ -1,33 +1,31 @@
 # domsketch
 
-Turns 2D wireframe boxes or annotated SVG files into React and Tailwind CSS components. An XY-cut pass splits sibling boxes along horizontal and vertical gaps, detects repeating grid rows, and maps raw pixel offsets onto Tailwind spacing classes. A separate pass projects the output back to 2D boxes to check overlap, reading order, and missing form labels.
+`domsketch` converts sets of rectangles, or SVG with appropriate metadata, to one or more React components using Tailwind classes. It then verifies various properties of the resulting components relative to the input rectangles.
 
-## Quick Start
+![DOMSketch spatial wireframe compiler, Tailwind TSX codegen, and parity evaluator](./docs/demo.gif)
+
+## Two-pass layout & overlap check
+
+On the compile route (`/api/compile`), sets of sibling rectangles are progressively split about maximum white space in each direction (XY-cut). Runs of identical widths become rows in a grid; other white spaces are quantized to multiples of 4px. As XY-cut requires white space separating all siblings, any overlap or rotation of rectangles will prevent them being grouped as flex items or grid tracks, and instead result in absolutely positioned elements.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/architecture-light.svg">
+  <img alt="DOMSketch spatial XY-cut compiler and parity verification loop" src="./docs/architecture-light.svg" width="100%">
+</picture>
+
+The evaluate route (`/api/evaluate`) renders the resulting tree of TSX elements and computes intersection-over-union for each element and its siblings, number of intersections, incorrect reading order, and number of input controls without labels. Wireframes may be retrieved, saved and deleted via `/api/sketches`.
+
+## Running the studio
+
+Wireframes can be drawn and SVG pasted directly into the browser window at `localhost:3000`, or a suite of benchmarks and tests run non-interactively:
 
 ```bash
-npm install --no-package-lock
+npm install
 npm run dev
 ```
 
-Run the preset layout benchmark from the terminal:
-
 ```bash
 npm run benchmark
-```
-
-## HTTP Routes
-
-- `POST /api/compile`
-- `GET /api/evaluate` / `POST /api/evaluate`
-- `GET /api/sketches` / `POST /api/sketches` / `DELETE /api/sketches`
-
-## Tests
-
-```bash
-npm run typecheck
 npm test
 ```
-
-## License
-
-MIT

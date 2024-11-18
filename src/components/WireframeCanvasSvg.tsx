@@ -21,19 +21,19 @@ export interface WireframeCanvasSvgProps {
 }
 
 const KIND_STYLES: Record<PrimitiveKind, { fill: string; stroke: string; dash?: string }> = {
-  box: { fill: 'rgba(15, 23, 42, 0.45)', stroke: '#334155' },
-  text: { fill: 'rgba(51, 65, 85, 0.35)', stroke: '#64748b' },
-  heading: { fill: 'rgba(99, 102, 241, 0.16)', stroke: '#818cf8' },
-  button: { fill: 'rgba(14, 165, 233, 0.25)', stroke: '#38bdf8' },
-  input: { fill: 'rgba(15, 23, 42, 0.85)', stroke: '#475569' },
-  select: { fill: 'rgba(15, 23, 42, 0.85)', stroke: '#6366f1' },
+  box: { fill: 'rgba(39, 39, 42, 0.5)', stroke: '#52525b' },
+  text: { fill: 'rgba(63, 63, 70, 0.38)', stroke: '#71717a' },
+  heading: { fill: 'rgba(245, 158, 11, 0.14)', stroke: '#f59e0b' },
+  button: { fill: 'rgba(16, 185, 129, 0.18)', stroke: '#10b981' },
+  input: { fill: 'rgba(24, 24, 27, 0.9)', stroke: '#52525b' },
+  select: { fill: 'rgba(24, 24, 27, 0.9)', stroke: '#a1a1aa' },
   checkbox: { fill: 'rgba(16, 185, 129, 0.18)', stroke: '#34d399' },
   badge: { fill: 'rgba(245, 158, 11, 0.2)', stroke: '#fbbf24' },
-  avatar: { fill: 'rgba(139, 92, 246, 0.25)', stroke: '#a78bfa' },
-  image: { fill: 'rgba(20, 184, 166, 0.16)', stroke: '#2dd4bf', dash: '4 3' },
-  table: { fill: 'rgba(30, 41, 59, 0.65)', stroke: '#64748b' },
-  divider: { fill: '#475569', stroke: '#475569' },
-  modal: { fill: 'rgba(15, 23, 42, 0.92)', stroke: '#f43f5e' }
+  avatar: { fill: 'rgba(161, 161, 170, 0.2)', stroke: '#d4d4d8' },
+  image: { fill: 'rgba(20, 184, 166, 0.14)', stroke: '#2dd4bf', dash: '4 3' },
+  table: { fill: 'rgba(39, 39, 42, 0.65)', stroke: '#71717a' },
+  divider: { fill: '#52525b', stroke: '#52525b' },
+  modal: { fill: 'rgba(24, 24, 27, 0.95)', stroke: '#f43f5e' }
 };
 
 function renderPrimitiveLabel(prim: WireframePrimitive): string {
@@ -69,7 +69,7 @@ export function WireframeCanvasSvg({
       >
         <defs>
           <pattern id="ds-grid-bg" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148, 163, 184, 0.08)" strokeWidth="1" />
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(244, 244, 245, 0.08)" strokeWidth="1" />
           </pattern>
         </defs>
         <rect
@@ -77,7 +77,7 @@ export function WireframeCanvasSvg({
           y={0}
           width={spec.viewportWidth}
           height={spec.viewportHeight}
-          fill="#0b1120"
+          fill="#18181b"
         />
         <rect
           x={0}
@@ -112,7 +112,7 @@ export function WireframeCanvasSvg({
                 <text
                   x={prim.x + 10}
                   y={prim.y + Math.min(20, prim.height * 0.65)}
-                  fill="#e2e8f0"
+                  fill="#f4f4f5"
                   fontSize={prim.kind === 'heading' ? 14 : 11}
                   fontWeight={prim.kind === 'heading' ? 600 : 400}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"

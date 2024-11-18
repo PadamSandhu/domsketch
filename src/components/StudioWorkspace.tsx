@@ -148,7 +148,7 @@ export function StudioWorkspace({ presets, initialCompiled, initialReport }: Stu
 
       <div className="ds-status-strip" aria-live="polite">
         <span>{statusMessage}</span>
-        <span>{`Viewport: ${compiled.spec.viewportWidth}x${compiled.spec.viewportHeight} · ${compiled.spec.primitives.length} primitives · Overall ${report.overallScore.toFixed(1)}/100`}</span>
+        <span>{`Viewport ${compiled.spec.viewportWidth}x${compiled.spec.viewportHeight} | ${compiled.spec.primitives.length} primitives | Overall ${report.overallScore.toFixed(1)}/100`}</span>
       </div>
 
       <div className="ds-workspace-grid">
@@ -156,7 +156,7 @@ export function StudioWorkspace({ presets, initialCompiled, initialReport }: Stu
           <div className="ds-panel">
             <div className="ds-panel-header">
               <h3>Spatial Wireframe Canvas</h3>
-              <span className="ds-muted">Pink: horizontal cuts · Emerald: vertical cuts</span>
+              <span className="ds-muted">Pink: horizontal cuts / Emerald: vertical cuts</span>
             </div>
             <WireframeCanvasSvg
               spec={compiled.spec}

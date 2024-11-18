@@ -1,0 +1,35 @@
+grid-columns: 1
+vertical-gap: 72
+
+forward: Forward Pass (/api/compile) {
+  grid-rows: 1
+  horizontal-gap: 88
+  inputs: "" {
+    style.opacity: 0
+    grid-columns: 1
+    vertical-gap: 20
+    json: Wireframe JSON
+    svg: Annotated SVG
+  }
+  xycut: XY-Cut & Grid Snap {
+    height: 76
+  }
+  tsx: React + Tailwind TSX {
+    height: 76
+  }
+
+  inputs.json -> xycut: parse boxes
+  inputs.svg -> xycut: parse SVG
+  xycut -> tsx: split & emit
+}
+
+reverse: Reverse Parity Pass (/api/evaluate) {
+  label.near: bottom-center
+  grid-rows: 1
+  horizontal-gap: 120
+  a11y: ARIA Role Audit
+  eval: 2D IoU & Tau Eval
+}
+
+forward.tsx -> reverse.a11y: check labels
+forward.tsx -> reverse.eval: reverse 2D IoU
