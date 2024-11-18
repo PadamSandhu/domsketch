@@ -15,6 +15,19 @@ Run the preset layout benchmark from the terminal:
 npm run benchmark
 ```
 
+## HTTP Routes
+
+- `POST /api/compile`
+- `GET /api/evaluate` / `POST /api/evaluate`
+- `GET /api/sketches` / `POST /api/sketches` / `DELETE /api/sketches`
+
+## Tests
+
+```bash
+npm run typecheck
+npm test
+```
+
 ## License
 
 MIT
