@@ -29,3 +29,8 @@ npm run dev
 npm run benchmark
 npm test
 ```
+
+## Related Video & Author
+
+- Video explainer: [Why AI Coding Agents Break Real UIs (And How to Benchmark)](https://youtu.be/eT0I7wDe-lI) ([Watch page](https://padamjitsandhu.com/videos/ai-ui-benchmark-screenshot-to-code/))
+- Built by [Padamjit (Padam) Sandhu](https://padamjitsandhu.com/) ([YouTube](https://www.youtube.com/@PadamSandhu) · [ORCID](https://orcid.org/0009-0007-1494-9638)). Personal open-source project; opinions and code are my own.
